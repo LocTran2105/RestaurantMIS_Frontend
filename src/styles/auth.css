@@ -1,0 +1,7 @@
+/* Chuyển từ forgot_password.html. :where() giữ nguyên độ ưu tiên CSS gốc và chỉ áp dụng trong trang này. */
+:where(.page-auth) {
+  min-height: 100vh;
+
+  & { background-color: #f8fafc; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+  .card-auth { width: 100%; max-width: 420px; border-radius: 20px; border: none; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+}

@@ -1,0 +1,73 @@
+/* Chuyển từ waiter/index.html, waiter/tables.html. :where() giữ nguyên độ ưu tiên CSS gốc và chỉ áp dụng trong trang này. */
+:where(.page-waiter) {
+  min-height: 100vh;
+
+  & {
+      /* Cột sidebar màu nâu nhạt */
+      --sidebar-bg: #e3c2a4;
+      /* Header Sidebar màu nâu đậm hơn */
+      --header-brown: #ce9163;
+      --primary-accent: #8c552e;
+      --primary-accent-dark: #000000;
+      --accent-bg: rgba(255, 255, 255, 0.4);
+      --text-dark: #000000;
+      --text-muted: #111111;
+      --border-color: rgba(0, 0, 0, 0.08);
+      /* Màu cam thương hiệu Foodie */
+      --foodie-orange: #ea580c;
+  }
+
+  & { background: #f1f5f9; font-family: 'Inter', sans-serif; display: flex; margin: 0; overflow-x: hidden; color: var(--text-dark);}
+
+  i.fas, i.fa-solid { font-weight: 900 !important; }
+
+  h1, h2, h3, h4, h5, h6, .modal-title { font-family: 'Lora', serif !important; font-weight: 700; }
+
+  .main-content h3 { color: #570606 !important; }
+
+  .btn-primary { background-color: var(--foodie-orange) !important; border-color: var(--foodie-orange) !important; color: white !important; }
+  .btn-primary:hover { background-color: #c2410c !important; border-color: #c2410c !important; }
+  .text-primary { color: var(--foodie-orange) !important; }
+  .bg-primary { background-color: var(--foodie-orange) !important; }
+  .btn-outline-primary { color: var(--foodie-orange) !important; border-color: var(--foodie-orange) !important; }
+  .btn-outline-primary:hover { background-color: var(--foodie-orange) !important; color: white !important; }
+
+  .sidebar { width: 260px; background: var(--sidebar-bg); color: var(--text-dark); height: 100vh; position: fixed; z-index: 1000; transition: 0.3s; border-right: 1px solid var(--border-color); }
+  .user-profile { padding: 2rem 1.5rem; background: var(--header-brown); border-bottom: 1px solid var(--border-color); }
+  .nav-item { padding: 1rem 1.5rem; display: flex; align-items: center; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: 0.3s; border-left: 4px solid transparent; font-weight: 600; font-size: 1.05rem;}
+  .nav-item:hover, .nav-item.active { background: var(--accent-bg); color: var(--primary-accent-dark); border-left-color: var(--primary-accent); }
+  .logout-btn { position: absolute; bottom: 0; width: 100%; padding: 1.5rem; border-top: 1px solid var(--border-color); color: #ef4444; }
+  .logout-btn:hover { background: rgba(239, 68, 68, 0.1); color: #dc2626; }
+
+  .main-content { flex: 1; margin-left: 260px; padding: 2rem; min-height: 100vh; transition: 0.3s; }
+  .search-box { position: relative; margin-bottom: 20px; }
+  .search-box i { position: absolute; left: 15px; top: 15px; color: #94a3b8; }
+  .search-input { padding-left: 45px !important; border-radius: 12px; height: 48px; border: 1px solid #e2e8f0; }
+  .category-pill { white-space: nowrap; cursor: pointer; transition: 0.2s; border: 1px solid #e2e8f0; background: white; padding: 8px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; }
+  .category-pill.active { background: var(--header-brown); color: white; border-color: var(--header-brown); }
+
+  .menu-item-card { border: 1px solid #edf2f7; border-radius: 15px; transition: 0.2s; cursor: pointer; background: white; height: 100%; }
+  .menu-item-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-color: var(--foodie-orange); }
+
+  .order-item-row { border-radius: 12px; background: #f8fafc; transition: 0.2s; border: 1px solid #f1f5f9; }
+  .fw-800 { font-weight: 800; }
+
+  .pending-dot { position: absolute; top: 15px; right: 15px; width: 15px; height: 15px; background-color: #ffffff; border-radius: 50%; box-shadow: 0 0 10px #fff; animation: waiter-pulse-white 1.5s infinite; z-index: 10; }
+
+  .card-table { border-radius: 20px; cursor: pointer; transition: 0.3s; position: relative; }
+  .card-table:hover { transform: translateY(-5px); }
+
+  .order-panel { width: 420px; }
+
+  @media (max-width: 991.98px) {
+    & { flex-direction: column; }
+    .sidebar { position: sticky; top: 0; width: 100%; height: auto; display: flex; align-items: center; background: var(--header-brown); }
+    .user-profile { flex: 1; padding: 0.6rem 1rem; border: 0; min-width: 0; }
+    .nav-item { padding: 0.6rem 1rem; }
+    .logout-btn { position: static; width: auto; border: 0; }
+    .main-content { width: 100%; margin-left: 0; padding: 1rem; }
+    .order-panel { width: 100%; }
+  }
+}
+
+@keyframes waiter-pulse-white { 0% { transform: scale(0.9); opacity: 1; } 70% { transform: scale(1.5); opacity: 0; } 100% { transform: scale(0.9); opacity: 0; } }

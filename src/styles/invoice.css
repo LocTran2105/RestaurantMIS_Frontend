@@ -1,0 +1,14 @@
+/* Chuyển từ waiter/invoice_print.html. :where() giữ nguyên độ ưu tiên CSS gốc và chỉ áp dụng trong trang này. */
+:where(.page-invoice) {
+  min-height: 100vh;
+
+  & { font-family: 'Inter', sans-serif; width: 80mm; margin: 0 auto; padding: 10px; color: #333; }
+  .text-center { text-align: center; }
+  .header h2 { margin: 0; color: #000; }
+  .line { border-bottom: 1px dashed #ccc; margin: 10px 0; }
+  table { width: 100%; font-size: 13px; }
+  .total-section td { padding: 3px 0; }
+  .qr-code { margin-top: 15px; }
+  .qr-code img { width: 130px; height: 130px; border: 1px solid #eee; padding: 5px; border-radius: 8px; }
+  @media print { .no-print { display: none; } }
+}

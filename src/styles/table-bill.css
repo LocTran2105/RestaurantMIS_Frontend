@@ -1,0 +1,17 @@
+/* Chuyển từ customer/table-bill.html. :where() giữ nguyên độ ưu tiên CSS gốc và chỉ áp dụng trong trang này. */
+:where(.page-table-bill) {
+  min-height: 100vh;
+
+  & { background: #f8fafc; font-family: 'Inter', sans-serif; padding-top: 65px; padding-bottom: 90px; }
+  .top-header { position: fixed; top: 0; left: 0; right: 0; background: #fff; z-index: 1030; box-shadow: 0 2px 15px rgba(0,0,0,0.04); height: 65px; display: flex; align-items: center; padding: 0 20px; }
+  .back-btn { color: #1e293b; font-size: 1.3rem; text-decoration: none; margin-right: 15px; }
+  .page-title { font-weight: 800; font-size: 1.2rem; margin: 0; color: #1e293b; }
+  .bill-card { background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); margin-bottom: 15px; }
+  .item-row { border-bottom: 1px dashed #e2e8f0; padding: 15px 0; }
+  .item-row:last-child { border-bottom: none; }
+  .bottom-checkout { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 20px; box-shadow: 0 -5px 25px rgba(0,0,0,0.08); z-index: 1030; border-radius: 24px 24px 0 0; }
+  .btn-checkout { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 15px; border-radius: 14px; font-weight: 800; width: 100%; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+  .status-pending { background-color: #f1f5f9; color: #64748b; }
+  .status-cooking { background-color: #e0f2fe; color: #0284c7; }
+  .status-served { background-color: #dcfce7; color: #16a34a; }
+}

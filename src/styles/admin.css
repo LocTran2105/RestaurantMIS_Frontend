@@ -1,0 +1,112 @@
+/* Chuyển từ admin/index.html, admin/categories.html. :where() giữ nguyên độ ưu tiên CSS gốc và chỉ áp dụng trong trang này. */
+:where(.page-admin) {
+  min-height: 100vh;
+
+  & {
+    --sidebar-bg: #e3c2a4;
+    --header-brown: #ce9163;
+    --primary-accent: #8c552e;
+    --primary-accent-dark: #000000;
+    --accent-bg: rgba(255, 255, 255, 0.4);
+
+    --text-dark: #000000;
+    --text-muted: #111111;
+    --border-color: rgba(0, 0, 0, 0.08);
+  }
+  & {
+    font-family: 'Lora', serif;
+    margin: 0;
+    display: flex;
+    color: var(--text-dark);
+
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.55)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover fixed;
+  }
+
+  /* Sidebar Design */
+  .sidebar { width: 260px; background: var(--sidebar-bg); height: 100vh; position: fixed; z-index: 1000; border-right: 1px solid var(--border-color); box-shadow: 4px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+
+  /* Header: Nền nâu đậm, chữ trắng */
+  .sidebar-header { padding: 2.2rem 1.5rem; font-size: 1.8rem; font-weight: 700; background-color: var(--header-brown); color: #ffffff; border-bottom: 1px solid var(--border-color); font-family: 'Lora', serif; letter-spacing: 0.5px; text-align: center; }
+
+  /* padding-top: 0 để đẩy Dashboard sát lên trên, không bị dư miếng */
+  .sidebar-menu { flex: 1; overflow-y: auto; padding-top: 0; }
+  .sidebar-menu::-webkit-scrollbar { width: 4px; }
+  .sidebar-menu::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 4px; }
+
+  /* Thiết lập chữ màu đen (--text-muted) cho Menu */
+  .nav-item { padding: 0.9rem 1.5rem; display: flex; align-items: center; color: var(--text-muted); text-decoration: none; transition: all 0.2s ease; border-left: 4px solid transparent; cursor: pointer; position: relative; font-weight: 600; font-size: 1.05rem; margin-bottom: 2px;}
+  .nav-item:hover, .nav-item.active { background: var(--accent-bg); color: var(--primary-accent-dark); border-left-color: var(--primary-accent); }
+  .nav-item i { margin-right: 15px; width: 20px; text-align: center; font-size: 1.1rem; }
+
+  /* Nút đăng xuất vẫn màu đỏ */
+  .nav-item.logout-btn { color: #ef4444; }
+  .nav-item.logout-btn:hover { background: rgba(239, 68, 68, 0.1); color: #dc2626; border-left-color: #ef4444; }
+  hr.sidebar-divider { border-color: var(--border-color); margin: 0.5rem 1.5rem; opacity: 1; }
+
+  /* Main Content */
+  .main-content { flex: 1; margin-left: 260px; padding: 2.5rem; min-height: 100vh; }
+  #main-layout-content { animation: admin-fadeIn 0.4s ease-in-out; }
+
+  .loader { display: none; position: fixed; top: 50%; left: calc(50% + 130px); transform: translate(-50%, -50%); z-index: 2000; }
+
+  /* Badge số lượng thông báo */
+  .badge-res { font-size: 0.7rem; padding: 0.35em 0.65em; margin-right: 15px; font-family: 'Inter', sans-serif; }
+
+  /* CSS DẤU CHẤM ĐỎ NHÁY */
+  .nav-dot {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; background-color: #ef4444; border-radius: 50%;
+    box-shadow: 0 0 10px #ef4444; animation: admin-pulse-red 1s infinite; display: none;
+  }
+
+  /* --- CSS SỬA MÀU CHỮ TIÊU ĐỀ TRONG MAIN CONTENT --- */
+
+  .main-content h2,
+  .main-content h3,
+  .main-content h4,
+  .main-content .page-title {
+    color: #570606 !important;
+    font-weight: 700;
+    font-family: 'Lora', serif;
+  }
+
+  .main-content p.text-muted,
+  .main-content span.text-muted,
+  .main-content .text-secondary {
+    color: #050404 !important;
+    font-weight: 500;
+  }
+  /* --- BẢO VỆ ĐỘ ĐẬM CỦA ICON FONT AWESOME --- */
+  .main-content i.fas,
+  .main-content i.fa-solid {
+    font-weight: 900 !important;
+  }
+
+  .page-link { color: #64748b; border: 1px solid #e2e8f0; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+  .active > .page-link { background-color: #3b82f6 !important; border-color: #3b82f6 !important; color: white; }
+
+  .audit-pagination .active > .page-link { background-color: #0f172a !important; border-color: #0f172a !important; }
+  .card-body { overflow-x: auto; }
+
+  /* Bản gốc chưa hỗ trợ màn hình nhỏ: sidebar chuyển thành thanh menu ngang */
+  @media (max-width: 991.98px) {
+    & { flex-direction: column; }
+    .sidebar { position: sticky; top: 0; width: 100%; height: auto; }
+    .sidebar-header { padding: 0.6rem 1rem; font-size: 1.3rem; }
+    .sidebar-menu { display: flex; overflow-x: auto; }
+    .nav-item { flex-shrink: 0; padding: 0.7rem 1rem; margin-bottom: 0; }
+    .nav-item i { margin-right: 8px; }
+    hr.sidebar-divider { display: none; }
+    .main-content { width: 100%; margin-left: 0; padding: 1rem; }
+    .loader { left: 50%; }
+  }
+}
+
+@keyframes admin-fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@keyframes admin-pulse-red {
+  0% { transform: translateY(-50%) scale(0.9); opacity: 1; }
+  70% { transform: translateY(-50%) scale(1.5); opacity: 0; }
+  100% { transform: translateY(-50%) scale(0.9); opacity: 0; }
+}
