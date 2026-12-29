@@ -1,0 +1,74 @@
+name: CI/CD
+
+# Mọi nhánh: lint, build image và chạy thử. Riêng main: đẩy image lên GHCR rồi cập nhật máy chủ
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  IMAGE: ghcr.io/loctran2105/restaurantmis-frontend
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - name: Build image
+        run: docker build -t "$IMAGE:$GITHUB_SHA" .
+      - name: Chạy thử
+        run: |
+          docker run -d --name web -e SITE_URL=http://localhost -p 80:80 "$IMAGE:$GITHUB_SHA"
+          curl -sf --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost/ || { docker logs web; exit 1; }
+          curl -sf http://localhost/admin/dashboard | grep -q 'id="root"'
+          # Không có backend nên API phải trả 502, chứng tỏ Caddy chuyển tiếp chứ không trả trang React
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost/api/categories)
+          echo "API khi không có backend: $code (cần 502)"
+          [ "$code" = 502 ]
+      - name: Đẩy image lên GHCR
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:latest"
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
+
+  # Bỏ qua cho đến khi khai báo biến DEPLOY_HOST (hướng dẫn: deploy/README.md trong repo backend)
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      packages: read
+    steps:
+      - name: Cập nhật máy chủ
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo "$GITHUB_TOKEN" | ssh -i ~/.ssh/id_deploy -o BatchMode=yes "$TARGET" "bash foodie/deploy/deploy.sh web $GITHUB_ACTOR"

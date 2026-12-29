@@ -1,0 +1,24 @@
+# SITE_URL dạng https://ten-mien thì Caddy tự xin chứng chỉ; dạng http://... thì chạy không HTTPS
+{$SITE_URL} {
+	encode zstd gzip
+
+	# Phải liệt kê đúng các nhánh API: /admin, /table/menu... là trang của React
+	@backend path /api/* /auth/api/* /admin/api/* /waiter/api/* /chef/api/* /table/api/* /ws-resto/* /uploads/*
+	handle @backend {
+		reverse_proxy {$BACKEND_ADDRESS:backend:8080}
+	}
+
+	# Tên file có mã băm nên lưu cache lâu được
+	handle /assets/* {
+		root * {$WEB_ROOT:/srv}
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		root * {$WEB_ROOT:/srv}
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -35,6 +35,10 @@ Mở http://localhost:5173
 
 Nếu chạy frontend ở địa chỉ khác, thêm địa chỉ đó vào `CORS_ALLOWED_ORIGINS` của backend. Khi triển khai, máy chủ web phải trả `index.html` cho mọi đường dẫn của React, và frontend phải cùng tên miền gốc với backend để cookie đăng nhập hoạt động.
 
+## CI/CD và deploy
+
+Push lên GitHub là tự lint và build; push lên `main` thì cập nhật luôn máy chủ. Khi deploy, Caddy (`Caddyfile`) phục vụ giao diện và chuyển tiếp API sang backend trên cùng tên miền; thêm nhánh API mới thì phải khai báo ở đó. Hướng dẫn: [deploy/README.md](https://github.com/LocTran2105/RestaurantMIS_Backend/blob/main/deploy/README.md) trong repo backend.
+
 ## Cấu trúc
 
 ```
