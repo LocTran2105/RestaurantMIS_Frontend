@@ -13,7 +13,7 @@ import * as waiterService from '../../services/waiterService.js';
 import '../../styles/waiter.css';
 
 export default function WaiterPage() {
-  usePageTitle('Waiter Dashboard - RESTO MIS');
+  usePageTitle('Waiter Dashboard - Foodie');
   useKeepAlive();
   const { user } = useAuth();
   const tables = useTables();
@@ -77,13 +77,15 @@ export default function WaiterPage() {
   const askCancelReservation = () =>
     confirm({
       title: 'Hủy đặt bàn',
-      message: 'Hủy lượt đặt bàn này?',
+      message: view.reservation?.email
+        ? `Hủy lượt đặt bàn này? Khách sẽ nhận email thông báo tại ${view.reservation.email}.`
+        : 'Hủy lượt đặt bàn này? Khách không để lại email nên bạn cần tự báo cho khách.',
       confirmText: 'Có',
       onConfirm: () =>
         run('Không thể hủy đặt bàn', async () => {
           await waiterService.cancelReservation(view.table.tableId);
           closeAndReload();
-          notify('success', 'Đã hủy', 'Lượt đặt bàn đã được xóa.');
+          notify('success', 'Đã hủy', 'Lượt đặt bàn đã được hủy.');
         }),
     });
 

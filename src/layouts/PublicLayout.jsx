@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
+import ChatWidget from '../components/ai/ChatWidget.jsx';
 import BookingModal from '../components/home/BookingModal.jsx';
 import '../styles/home.css';
 
@@ -11,7 +12,7 @@ const LINKS = [
 
 export default function PublicLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [booking, setBooking] = useState(false);
+  const [booking, setBooking] = useState(null); // null: đóng form; {}: form trống; có dữ liệu: AI điền sẵn
   const [toast, setToast] = useState(null);
 
   const showToast = (type, message) => {
@@ -41,7 +42,7 @@ export default function PublicLayout() {
                 </li>
               ))}
             </ul>
-            <button type="button" className="btn btn-book ms-3" onClick={() => setBooking(true)}>
+            <button type="button" className="btn btn-book ms-3" onClick={() => setBooking({})}>
               <i className="fas fa-calendar-check me-2" />Đặt bàn
             </button>
           </div>
@@ -76,11 +77,14 @@ export default function PublicLayout() {
         </div>
       </footer>
 
+      <ChatWidget context="WEB" chatKey="web" onBooking={(draft) => setBooking({ ...draft, source: 'AI' })} />
+
       {booking && (
         <BookingModal
-          onClose={() => setBooking(false)}
+          draft={booking}
+          onClose={() => setBooking(null)}
           onSuccess={() => {
-            setBooking(false);
+            setBooking(null);
             showToast('success', 'Gửi yêu cầu đặt bàn thành công! Vui lòng chờ xác nhận.');
           }}
         />

@@ -2,7 +2,7 @@
 :where(.page-table-menu) {
   min-height: 100vh;
 
-  & { background: #f8fafc; font-family: 'Inter', sans-serif; padding-top: 65px; padding-bottom: 90px; color: #111111; }
+  & { background: #f8fafc; font-family: 'Inter', sans-serif; padding-top: 65px; padding-bottom: 170px; color: #111111; }
 
   i.fas, i.fa-solid { font-weight: 900 !important; }
 

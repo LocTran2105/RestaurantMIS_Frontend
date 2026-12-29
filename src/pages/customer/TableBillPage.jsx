@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import ChatWidget from '../../components/ai/ChatWidget.jsx';
 import Modal from '../../components/common/Modal.jsx';
 import { LoadError, Loading } from '../../components/common/Status.jsx';
 import { useTopic } from '../../contexts/StompContext.jsx';
@@ -113,6 +114,8 @@ export default function TableBillPage() {
           <button type="button" className={`btn-checkout ${bill.allServed ? '' : 'bg-secondary shadow-none'}`} style={bill.allServed ? undefined : { backgroundImage: 'none' }} onClick={askCheckout}><i className="fas fa-bell me-2" /> YÊU CẦU THANH TOÁN</button>
         )}
       </div>
+
+      {!paid && <ChatWidget context="TABLE" chatKey={`order-${bill.orderId}`} bottom={165} />}
 
       {waiterChanges.length > 0 && (
         <Modal dialogClassName="modal-dialog-centered modal-sm" contentClassName="p-4 text-center" contentStyle={{ borderRadius: 25 }} zIndex={1060} onClose={closeChanges}>

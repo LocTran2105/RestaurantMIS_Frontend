@@ -12,7 +12,7 @@ import { getKitchenOrders, updateItemStatus } from '../../services/chefService.j
 import '../../styles/chef.css';
 
 export default function ChefPage() {
-  usePageTitle('Kitchen Dashboard - RESTO MIS');
+  usePageTitle('Kitchen Dashboard - Foodie');
   useKeepAlive();
   const { user } = useAuth();
   const connected = useStompConnected();

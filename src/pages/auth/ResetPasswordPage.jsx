@@ -7,7 +7,7 @@ import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { resetPassword, validateResetToken } from '../../services/authService.js';
 
 export default function ResetPasswordPage() {
-  usePageTitle('Đặt lại mật khẩu - RESTO MIS');
+  usePageTitle('Đặt lại mật khẩu - Foodie');
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token') ?? '';
   const validate = useCallback(() => validateResetToken(token || 'missing'), [token]);

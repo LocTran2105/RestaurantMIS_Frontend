@@ -40,7 +40,7 @@ export function ReserveFormModal({ onSubmit, onClose }) {
       <Field label="Email" name="email" type="email" maxLength={100} />
       <Field label="Thời gian đến" name="reservationTime" type="datetime-local" min={now} defaultValue={now} required />
       <Field label="Số lượng khách" name="guestCount" type="number" min="1" defaultValue="2" required />
-      <Field label="Ghi chú" name="note" maxLength={100} />
+      <Field label="Ghi chú" name="note" maxLength={255} />
     </FormModal>
   );
 }

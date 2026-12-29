@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import ChatWidget from '../../components/ai/ChatWidget.jsx';
 import Modal from '../../components/common/Modal.jsx';
 import { LoadError, Loading } from '../../components/common/Status.jsx';
 import { useTopic } from '../../contexts/StompContext.jsx';
@@ -115,6 +116,8 @@ export default function TableMenuPage() {
         </button>
         <Link to="/table/bill" className="btn-orange-rounded px-3 py-2 shadow-sm">Xem HĐ <i className="fas fa-receipt ms-2" /></Link>
       </div>
+
+      {order && <ChatWidget context="TABLE" chatKey={`order-${order.orderId}`} onCartChanged={reloadCart} bottom={100} />}
 
       {cartOpen && (
         <Modal dialogClassName="modal-dialog-centered modal-dialog-scrollable" contentStyle={{ borderRadius: 30 }} onClose={() => setCartOpen(false)}>

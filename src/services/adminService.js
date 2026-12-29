@@ -12,7 +12,17 @@ const crud = (name) => ({
 
 export const categoryApi = crud('categories');
 export const discountApi = crud('discounts');
-export const staffApi = crud('staff');
+export const staffApi = {
+  ...crud('staff'),
+  setActive: (id, active) => requestAction(`${BASE}/staff/status/${id}`, { params: { active } }),
+};
+
+/** Thông tin của chính admin đang đăng nhập. */
+export const profileApi = {
+  get: () => request(`${BASE}/profile`),
+  save: (json) => request(`${BASE}/profile`, { method: 'POST', json }),
+  changePassword: (json) => request(`${BASE}/profile/password`, { method: 'POST', json }),
+};
 
 export const dishApi = {
   ...crud('dishes'),

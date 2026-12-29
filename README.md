@@ -42,7 +42,7 @@ src/
   services/     gọi API, mỗi nhóm một file
   contexts/     phiên đăng nhập, kết nối WebSocket
   hooks/        tải dữ liệu, phân trang, luồng thêm/sửa/xóa
-  components/   thành phần dùng chung và theo khu vực
+  components/   thành phần dùng chung và theo khu vực (ai/: cửa sổ chat trợ lý)
   layouts/  pages/  routes/
   styles/       CSS lấy từ template cũ, giới hạn theo từng trang
 ```

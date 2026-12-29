@@ -5,7 +5,7 @@ import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { forgotPassword } from '../../services/authService.js';
 
 export default function ForgotPasswordPage() {
-  usePageTitle('Quên mật khẩu - RESTO MIS');
+  usePageTitle('Quên mật khẩu - Foodie');
   const [result, setResult] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 

@@ -115,15 +115,19 @@ export function ListTable({ list, columns, emptyText, renderRow, paginationClass
   );
 }
 
-export function RowActions({ onEdit, onDelete }) {
+/** children: nút riêng của từng trang, nằm giữa Sửa và Xóa. Bỏ onDelete thì không có nút Xóa. */
+export function RowActions({ onEdit, onDelete, children }) {
   return (
     <>
       <button type="button" className="btn btn-sm btn-light text-primary border me-1" onClick={onEdit} title="Sửa" aria-label="Sửa">
         <i className="fas fa-edit" />
       </button>
-      <button type="button" className="btn btn-sm btn-light text-danger border" onClick={onDelete} title="Xóa" aria-label="Xóa">
-        <i className="fas fa-trash" />
-      </button>
+      {children}
+      {onDelete && (
+        <button type="button" className="btn btn-sm btn-light text-danger border" onClick={onDelete} title="Xóa" aria-label="Xóa">
+          <i className="fas fa-trash" />
+        </button>
+      )}
     </>
   );
 }

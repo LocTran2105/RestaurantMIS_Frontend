@@ -2,6 +2,7 @@ import { Suspense, useCallback, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import LogoutDialog from '../components/common/LogoutDialog.jsx';
 import { Loading } from '../components/common/Status.jsx';
+import { useAuth } from '../contexts/AuthContext.jsx';
 import { useTopic } from '../contexts/StompContext.jsx';
 import { useAsyncData } from '../hooks/useAsyncData.js';
 import { useDialogs } from '../hooks/useDialogs.jsx';
@@ -17,14 +18,15 @@ const MENU = [
   ['dishes', 'fa-utensils', 'Món ăn'],
   ['tables', 'fa-table', 'Bàn ăn'],
   ['discounts', 'fa-percentage', 'Giảm giá'],
-  ['staff', 'fa-user-tie', 'Nhân viên'],
+  ['staff', 'fa-users-cog', 'Tài khoản'],
   ['reservations', 'fa-calendar-check', 'Đặt bàn'],
   ['audit-logs', 'fa-history', 'Nhật ký hệ thống'],
 ];
 
 export default function AdminLayout() {
-  usePageTitle('Quản trị nhà hàng - RESTO PRO');
+  usePageTitle('Quản trị nhà hàng - Foodie');
   useKeepAlive();
+  const { user } = useAuth();
   const { pathname } = useLocation();
   const { data: pendingCount, reload: reloadCount } = useAsyncData(reservationApi.countPending);
   const { dialogs, notify } = useDialogs();
@@ -59,6 +61,9 @@ export default function AdminLayout() {
             </NavLink>
           ))}
           <hr className="sidebar-divider" />
+          <NavLink to="profile" className="nav-item" title="Thông tin cá nhân">
+            <i className="fas fa-user-circle" /> <span className="text-truncate" style={{ maxWidth: 170 }}>{user.fullName}</span>
+          </NavLink>
           <button type="button" className="nav-item logout-btn bg-transparent border-0 w-100" onClick={() => setLoggingOut(true)}>
             <i className="fas fa-sign-out-alt" /> Đăng xuất
           </button>

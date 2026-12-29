@@ -12,6 +12,7 @@ import { formatMoney, handleImageError, imageSrc } from '../../utils/format.js';
 
 const NO_FILTERS = { keyword: '', categoryId: '' };
 const COLUMNS = [['Món ăn', 'ps-4'], ['Loại'], ['Giá bán'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
+const SPICE_LEVELS = ['Không cay', 'Cay nhẹ', 'Cay vừa', 'Rất cay']; // vị trí = menu_items.spice_level
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // spring.servlet.multipart.max-file-size
 
 export default function DishesPage() {
@@ -74,6 +75,11 @@ function DishForm({ dish, categories, onSave, onClose }) {
       categoryId: data.categoryId,
       price: data.price,
       description: data.description,
+      ingredients: data.ingredients.trim(),
+      allergens: data.allergens.trim(),
+      spiceLevel: data.spiceLevel,
+      isVegetarian: data.isVegetarian,
+      servingSize: data.servingSize,
       isAvailable: 'isAvailable' in data,
       imageFile,
     });
@@ -102,6 +108,20 @@ function DishForm({ dish, categories, onSave, onClose }) {
         </div>
       )}
       <Field label="Mô tả món ăn" name="description" as="textarea" rows="3" defaultValue={dish.description ?? ''} />
+      <Field label="Thành phần chính" name="ingredients" defaultValue={dish.ingredients ?? ''} maxLength={500} placeholder="VD: Tôm, mực, trứng, cơm" />
+      <Field label="Chất gây dị ứng (để trống nếu chưa rõ)" name="allergens" defaultValue={dish.allergens ?? ''} maxLength={255} placeholder="VD: Giáp xác, Trứng, Sữa" />
+      <div className="row">
+        <Field className="col-md-4 mb-3" label="Độ cay" name="spiceLevel" as="select" defaultValue={dish.spiceLevel ?? ''}>
+          <option value="">Chưa rõ</option>
+          {SPICE_LEVELS.map((label, level) => <option key={label} value={level}>{label}</option>)}
+        </Field>
+        <Field className="col-md-4 mb-3" label="Món chay" name="isVegetarian" as="select" defaultValue={String(dish.isVegetarian ?? '')}>
+          <option value="">Chưa rõ</option>
+          <option value="true">Có</option>
+          <option value="false">Không</option>
+        </Field>
+        <Field className="col-md-4 mb-3" label="Số người/phần" name="servingSize" type="number" min="1" max="50" defaultValue={dish.servingSize ?? ''} />
+      </div>
       <Switch label="Kích hoạt trạng thái bán hàng" name="isAvailable" defaultChecked={dish.isAvailable ?? true} />
     </FormModal>
   );

@@ -20,6 +20,7 @@ const DishesPage = lazy(() => import('../pages/admin/DishesPage.jsx'));
 const TablesPage = lazy(() => import('../pages/admin/TablesPage.jsx'));
 const DiscountsPage = lazy(() => import('../pages/admin/DiscountsPage.jsx'));
 const StaffPage = lazy(() => import('../pages/admin/StaffPage.jsx'));
+const ProfilePage = lazy(() => import('../pages/admin/ProfilePage.jsx'));
 const ReservationsPage = lazy(() => import('../pages/admin/ReservationsPage.jsx'));
 const AuditLogsPage = lazy(() => import('../pages/admin/AuditLogsPage.jsx'));
 const WaiterPage = lazy(() => import('../pages/waiter/WaiterPage.jsx'));
@@ -61,6 +62,7 @@ export default function AppRoutes() {
               <Route path="tables" element={<TablesPage />} />
               <Route path="discounts" element={<DiscountsPage />} />
               <Route path="staff" element={<StaffPage />} />
+              <Route path="profile" element={<ProfilePage />} />
               <Route path="reservations" element={<ReservationsPage />} />
               <Route path="audit-logs" element={<AuditLogsPage />} />
             </Route>

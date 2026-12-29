@@ -89,6 +89,7 @@ function DiscountForm({ discount, onSave, onClose }) {
         <Field className="col-md-6 mb-3" label="Ngày bắt đầu" name="startTime" type="datetime-local" min={isNew ? now : undefined} defaultValue={isNew ? now : discount.startTime.slice(0, 16)} required />
         <Field className="col-md-6 mb-3" label="Ngày kết thúc" name="endTime" type="datetime-local" min={isNew ? now : undefined} defaultValue={discount.endTime?.slice(0, 16)} required />
       </div>
+      <Field label="Điều kiện áp dụng (khách sẽ thấy)" name="description" defaultValue={discount.description ?? ''} maxLength={255} placeholder="VD: Chỉ áp dụng từ 08:00 đến 11:00" />
       <Switch label="Kích hoạt chương trình" name="isActive" defaultChecked={discount.isActive ?? true} />
     </FormModal>
   );

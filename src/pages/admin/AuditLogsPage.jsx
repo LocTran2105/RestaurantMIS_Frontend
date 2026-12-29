@@ -3,26 +3,61 @@ import { FilterDate, ListTable, PageHeader, RefreshButton } from '../../componen
 import Modal from '../../components/common/Modal.jsx';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { getAuditLogs } from '../../services/adminService.js';
+import { auditAction, auditDiff, auditTable } from '../../utils/audit.js';
 import { formatDate, formatTimeWithSeconds } from '../../utils/format.js';
 import { ROLE_LABELS } from '../../utils/labels.js';
 
 const NO_FILTERS = { date: '' };
-const COLUMNS = [['Thời gian', 'ps-4'], ['Nhân viên'], ['Hành động'], ['Đối tượng (ID)'], ['Chi tiết', 'text-end pe-4']];
-
-const actionColor = (action = '') => {
-  if (/XÓA|DELETE|CANCEL/.test(action)) return 'danger';
-  if (/THANH TOÁN|PAY/.test(action)) return 'success';
-  return 'primary';
+/** Các hành động không có dữ liệu trước / sau để so sánh. */
+const NOTES = {
+  CHANGE_PASSWORD: 'Mật khẩu đã được đổi. Để an toàn, nhật ký không lưu mật khẩu.',
+  RESET_PASSWORD: 'Mật khẩu đã được đặt lại bằng liên kết gửi qua email. Để an toàn, nhật ký không lưu mật khẩu.',
+  LOGIN: 'Đăng nhập thành công.',
 };
+const PRE_LINE = { whiteSpace: 'pre-line' };
+const COLUMNS = [['Thời gian', 'ps-4'], ['Nhân viên'], ['Hành động'], ['Đối tượng (ID)'], ['', 'text-end pe-4']];
 
-const prettyJson = (raw, emptyText) => {
-  if (!raw) return emptyText;
-  try {
-    return JSON.stringify(JSON.parse(raw), null, 4);
-  } catch {
-    return raw;
-  }
-};
+function ActionBadge({ action }) {
+  const [label, color] = auditAction(action);
+  return <span className={`badge rounded-pill px-3 bg-${color}-subtle text-${color === 'warning' ? 'warning-emphasis' : color}`}>{label}</span>;
+}
+
+/** Bảng so sánh trước / sau. Thêm mới và xóa chỉ có một cột vì không có gì để so. */
+function ChangeTable({ log }) {
+  if (NOTES[log.action]) return <p className="mb-0">{NOTES[log.action]}</p>;
+  const { rows, hasOld, hasNew, changed } = auditDiff(log);
+  if (rows.length === 0) return <p className="mb-0">Bản ghi này không có dữ liệu chi tiết.</p>;
+  const compare = hasOld && hasNew;
+
+  return (
+    <>
+      {compare && !changed && <div className="alert alert-secondary small py-2">Không có khác biệt nào giữa trước và sau được ghi lại.</div>}
+      <div className="table-responsive">
+        <table className="table align-middle mb-0">
+          <thead className="small text-uppercase">
+            <tr>
+              <th>Thông tin</th>
+              {hasOld && <th>{hasNew ? 'Trước khi đổi' : 'Dữ liệu đã xóa'}</th>}
+              {hasNew && <th>{hasOld ? 'Sau khi đổi' : 'Dữ liệu mới'}</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const cell = `${row.changed ? 'fw-bold' : ''} text-break`;
+              return (
+                <tr key={row.field} className={row.changed ? 'table-warning' : ''}>
+                  <td className="small">{row.label}</td>
+                  {hasOld && <td className={cell} style={PRE_LINE}>{row.old}</td>}
+                  {hasNew && <td className={cell} style={PRE_LINE}>{row.current}</td>}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
 
 export default function AuditLogsPage() {
   const list = usePagedList(getAuditLogs, NO_FILTERS);
@@ -59,13 +94,13 @@ export default function AuditLogsPage() {
                 </div>
               </div>
             </td>
-            <td><span className={`badge rounded-pill px-3 bg-${actionColor(log.action)}-subtle text-${actionColor(log.action)}`}>{log.action}</span></td>
+            <td><ActionBadge action={log.action} /></td>
             <td>
-              <span className="text-dark fw-medium">{log.tableName}</span> <span className="text-muted small">(ID: {log.recordId})</span>
+              <span className="text-dark fw-medium">{auditTable(log.tableName)}</span> <span className="text-muted small">(ID: {log.recordId})</span>
             </td>
             <td className="text-end pe-4">
               <button type="button" className="btn btn-sm btn-light border rounded-pill px-3 text-nowrap" onClick={() => setSelected(log)}>
-                <i className="fas fa-search-plus me-1" /> So sánh
+                <i className="fas fa-search-plus me-1" /> Chi tiết
               </button>
             </td>
           </tr>
@@ -79,20 +114,11 @@ export default function AuditLogsPage() {
             <button type="button" className="btn-close" aria-label="Đóng" onClick={close} />
           </div>
           <div className="modal-body p-4">
-            <p className="small text-muted mb-3">Hành động: <strong className="text-primary">{selected.action}</strong></p>
-            <div className="row g-3">
-              {[
-                ['Trước khi đổi', 'fa-undo', 'danger', prettyJson(selected.oldValue, '--- (Không có dữ liệu) ---')],
-                ['Sau khi đổi', 'fa-redo', 'success', prettyJson(selected.newValue, '--- (Dữ liệu bị xóa) ---')],
-              ].map(([title, icon, color, content]) => (
-                <div className="col-md-6" key={title}>
-                  <div className="p-3 bg-light rounded-4 border h-100">
-                    <h6 className={`fw-bold text-${color} border-bottom pb-2 mb-3`}><i className={`fas ${icon} me-1`} /> {title}</h6>
-                    <pre className="small mb-0 text-dark" style={{ whiteSpace: 'pre-wrap', fontFamily: "'Consolas', monospace" }}>{content}</pre>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <p className="small mb-3">
+              <ActionBadge action={selected.action} /> <strong className="ms-1">{auditTable(selected.tableName)} (ID: {selected.recordId})</strong>
+              {' '}bởi {selected.user?.fullName ?? 'Không rõ'} lúc {formatTimeWithSeconds(selected.createdAt)} {formatDate(selected.createdAt)}
+            </p>
+            <ChangeTable log={selected} />
           </div>
           <div className="modal-footer border-0">
             <button type="button" className="btn btn-dark w-100 rounded-pill fw-bold" onClick={close}>ĐÓNG</button>
