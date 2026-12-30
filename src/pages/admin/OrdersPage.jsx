@@ -7,8 +7,9 @@ import { useAsyncData } from '../../hooks/useAsyncData.js';
 import { useDialogs } from '../../hooks/useDialogs.jsx';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { orderApi, tableApi } from '../../services/adminService.js';
+import { discountOptions } from '../../utils/discount.js';
 import { formatDateTime, formatMoney } from '../../utils/format.js';
-import { ORDER_STATUS, TABLE_STATUS } from '../../utils/labels.js';
+import { ORDER_STATUS, PAYMENT_METHODS, TABLE_STATUS } from '../../utils/labels.js';
 
 const NO_FILTERS = { keyword: '', status: '', date: '' };
 const COLUMNS = [['Mã HĐ', 'ps-4'], ['Bàn / Khách hàng'], ['Thành tiền'], ['Ngày lập'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
@@ -91,7 +92,7 @@ export default function OrdersPage() {
       {viewing && <OrderDetails order={viewing} onChanged={list.reload} onClose={() => setViewing(null)} notify={notify} />}
       {paying && (
         <PaymentForm
-          order={paying}
+          orderId={paying.orderId}
           onClose={() => setPaying(null)}
           onDone={() => {
             setPaying(null);
@@ -130,25 +131,41 @@ function CreateOrderForm({ onDone, onClose }) {
   );
 }
 
-function PaymentForm({ order, onDone, onClose }) {
-  const { data: discounts } = useAsyncData(orderApi.activeDiscounts);
-  const [discountId, setDiscountId] = useState('');
-  const percent = discounts?.find((d) => String(d.discountId) === discountId)?.discountPercent ?? 0;
+function PaymentForm({ orderId, onDone, onClose }) {
+  // Tải lại hóa đơn khi mở: danh sách có thể đã cũ so với món và mã giảm giá phục vụ vừa cập nhật
+  const load = useCallback(() => Promise.all([orderApi.get(orderId), orderApi.activeDiscounts()]), [orderId]);
+  const { data, error } = useAsyncData(load);
+  const [order, validDiscounts] = data ?? [];
+  const [selectedId, setSelectedId] = useState(null);
+  const [method, setMethod] = useState('CASH');
+  const discounts = discountOptions(validDiscounts, order?.discount);
+  const discountId = selectedId ?? String(order?.discount?.discountId ?? '');
+  const percent = discounts.find((d) => String(d.discountId) === discountId)?.discountPercent ?? 0;
 
+  if (!order) {
+    return (
+      <Modal onClose={onClose}>
+        <div className="modal-body">{error ? <LoadError error={error} /> : <Loading />}</div>
+      </Modal>
+    );
+  }
   return (
     <FormModal
-      title={`Thanh toán HĐ #${order.orderId}`}
+      title={`Thanh toán HĐ #${orderId}`}
       submitText="Hoàn tất thanh toán"
       onClose={onClose}
       onSubmit={async () => {
-        await orderApi.pay({ orderId: order.orderId, discountId });
+        await orderApi.pay({ orderId, discountId, method });
         onDone();
       }}
     >
       <h3 className="text-center mb-4">{formatMoney(order.totalAmount)}</h3>
-      <Field label="Mã giảm giá (Nếu có)" name="discountId" as="select" value={discountId} onChange={(event) => setDiscountId(event.target.value)}>
+      <Field label="Mã giảm giá (Nếu có)" name="discountId" as="select" value={discountId} onChange={(event) => setSelectedId(event.target.value)}>
         <option value="">-- Không giảm giá --</option>
-        {discounts?.map((d) => <option key={d.discountId} value={d.discountId}>{d.name} (-{d.discountPercent}%)</option>)}
+        {discounts.map((d) => <option key={d.discountId} value={d.discountId}>{d.name} (-{d.discountPercent}%)</option>)}
+      </Field>
+      <Field label="Phương thức thanh toán" name="method" as="select" value={method} onChange={(event) => setMethod(event.target.value)}>
+        {Object.entries(PAYMENT_METHODS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </Field>
       <div className="d-flex justify-content-between h5 fw-bold border-top pt-3 text-danger">
         <span>Cần thanh toán:</span>

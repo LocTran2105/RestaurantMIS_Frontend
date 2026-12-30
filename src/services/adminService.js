@@ -48,6 +48,7 @@ export const tableApi = {
 export const orderApi = {
   list: (params) => request(`${BASE}/orders`, { params }),
   create: (tableId) => requestAction(`${BASE}/orders/create`, { params: { tableId } }),
+  get: (orderId) => request(`${BASE}/orders/${orderId}`),
   details: (orderId) => request(`${BASE}/orders/details/${orderId}`),
   menuItems: () => request(`${BASE}/orders/menu-items`),
   activeDiscounts: () => request(`${BASE}/orders/active-discounts`),

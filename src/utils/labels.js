@@ -8,6 +8,7 @@ export const ORDER_STATUS = {
   PAID: ['Đã thanh toán', 'success'],
   CANCELLED: ['Đã hủy', 'danger'],
 };
+export const PAYMENT_METHODS = { CASH: 'Tiền mặt', TRANSFER: 'Chuyển khoản / QR' };
 export const RESERVATION_STATUS = {
   PENDING: ['Chờ duyệt', 'warning'],
   CONFIRMED: ['Đã xác nhận', 'success'],

@@ -2,11 +2,11 @@ import { useCallback, useState } from 'react';
 import { useTopic } from '../../contexts/StompContext.jsx';
 import { useAsyncData } from '../../hooks/useAsyncData.js';
 import * as waiterService from '../../services/waiterService.js';
+import { discountOptions } from '../../utils/discount.js';
 import { formatMoney } from '../../utils/format.js';
+import { PAYMENT_METHODS } from '../../utils/labels.js';
 import Modal from '../common/Modal.jsx';
 import { LoadError, Loading } from '../common/Status.jsx';
-
-const PAYMENT_METHODS = { CASH: 'Tiền mặt', TRANSFER: 'Chuyển khoản / QR' };
 
 export default function OrderInterface({ table, orderId, notify, confirm, onCancelOrder, onPaid, onClose }) {
   const loadOrder = useCallback(
@@ -178,7 +178,7 @@ function OrderSummary({ details, order, onRemove, onApplyDiscount, onPay, onPrin
           <div className="input-group input-group-sm">
             <select id="order-discount" className="form-select rounded-start-3" value={discountId} onChange={(event) => setDiscountId(event.target.value)}>
               <option value="">--- Không áp dụng ---</option>
-              {discounts?.map((d) => <option key={d.discountId} value={d.discountId}>{d.name} (-{d.discountPercent}%)</option>)}
+              {discountOptions(discounts, order.discount).map((d) => <option key={d.discountId} value={d.discountId}>{d.name} (-{d.discountPercent}%)</option>)}
             </select>
             <button type="button" className="btn btn-primary fw-bold px-3 rounded-end-3" onClick={() => onApplyDiscount(discountId)}>ÁP DỤNG</button>
           </div>
