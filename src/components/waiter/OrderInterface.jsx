@@ -159,6 +159,8 @@ function OrderSummary({ details, order, onRemove, onApplyDiscount, onPay, onPrin
   return (
     <>
       <div className="p-4 flex-grow-1 overflow-auto">
+        {/* Khách phải nhập đúng tên này mới vào được bàn, nên phục vụ cần thấy để hỗ trợ khi khách quên */}
+        <div className="mb-3"><i className="fas fa-user me-2 text-secondary" />Khách: <strong>{order.customerName?.trim() || 'Chưa nhập tên'}</strong></div>
         <h6 className="fw-bold text-uppercase text-secondary small mb-4">Món đã chọn</h6>
         {details.map((detail) => (
           <div className="d-flex justify-content-between align-items-center mb-3 p-3 order-item-row" key={detail.orderDetailId}>
