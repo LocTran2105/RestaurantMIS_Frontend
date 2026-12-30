@@ -38,10 +38,14 @@ jobs:
           docker run -d --name web -e SITE_URL=http://localhost -p 80:80 "$IMAGE:$GITHUB_SHA"
           curl -sf --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost/ || { docker logs web; exit 1; }
           curl -sf http://localhost/admin/dashboard | grep -q 'id="root"'
-          # Không có backend nên API phải trả 502, chứng tỏ Caddy chuyển tiếp chứ không trả trang React
-          code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost/api/categories)
-          echo "API khi không có backend: $code (cần 502)"
-          [ "$code" = 502 ]
+          # Mọi đường dẫn API trong src/services phải được Caddy chuyển tiếp. Không có backend nên kết quả đúng là 502
+          failed=0
+          for path in $(grep -rhoE "['\"\`]/[a-z][^'\"\`\$?]*" src/services | cut -c2- | sort -u) /ws-resto /uploads; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost${path%/}/x")
+            echo "$code $path"
+            [ "$code" = 502 ] || { echo "::error::Caddyfile chưa chuyển tiếp $path"; failed=1; }
+          done
+          [ "$failed" = 0 ]
       - name: Đẩy image lên GHCR
         if: github.ref == 'refs/heads/main'
         env:

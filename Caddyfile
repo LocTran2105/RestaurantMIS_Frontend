@@ -3,7 +3,7 @@
 	encode zstd gzip
 
 	# Phải liệt kê đúng các nhánh API: /admin, /table/menu... là trang của React
-	@backend path /api/* /auth/api/* /admin/api/* /waiter/api/* /chef/api/* /table/api/* /ws-resto/* /uploads/*
+	@backend path /api/* /auth/api/* /admin/api/* /waiter/api/* /chef/api/* /table/api/* /reservation/* /ws-resto/* /uploads/*
 	handle @backend {
 		reverse_proxy {$BACKEND_ADDRESS:backend:8080}
 	}
