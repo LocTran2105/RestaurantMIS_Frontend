@@ -51,7 +51,7 @@ export default function ResetPasswordPage() {
       {!loading && !tokenError && !message && (
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
-            <IconInput id="newPassword" label="Mật khẩu mới" icon="fa-lock" type="password" placeholder="Ít nhất 6 ký tự" minLength={6} autoComplete="new-password" required />
+            <IconInput id="newPassword" label="Mật khẩu mới" icon="fa-lock" type="password" placeholder="Ít nhất 6 ký tự" minLength={6} maxLength={72} autoComplete="new-password" required />
           </div>
           <div className="mb-4">
             <IconInput id="confirmPassword" label="Xác nhận mật khẩu" icon="fa-check-circle" type="password" placeholder="Nhập lại mật khẩu" autoComplete="new-password" required />

@@ -10,6 +10,7 @@ import { orderApi, tableApi } from '../../services/adminService.js';
 import { discountOptions } from '../../utils/discount.js';
 import { formatDateTime, formatMoney } from '../../utils/format.js';
 import { ORDER_STATUS, PAYMENT_METHODS, TABLE_STATUS } from '../../utils/labels.js';
+import { MAX_QUANTITY } from '../../utils/validation.js';
 
 const NO_FILTERS = { keyword: '', status: '', date: '' };
 const COLUMNS = [['Mã HĐ', 'ps-4'], ['Bàn / Khách hàng'], ['Thành tiền'], ['Ngày lập'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
@@ -275,7 +276,7 @@ function AddItemForm({ orderId, onAdded, notify }) {
           {items?.map((item) => <option key={item.itemId} value={item.itemId}>{item.name} - {formatMoney(item.price)}</option>)}
         </select>
       </div>
-      <div className="col-6 col-sm-2"><input type="number" name="quantity" className="form-control form-control-sm" defaultValue="1" min="1" aria-label="Số lượng" required /></div>
+      <div className="col-6 col-sm-2"><input type="number" name="quantity" className="form-control form-control-sm" defaultValue="1" min="1" max={MAX_QUANTITY} aria-label="Số lượng" required /></div>
       <div className="col-6 col-sm-3"><button type="submit" className="btn btn-sm btn-primary w-100" disabled={saving || !items}>Thêm</button></div>
     </form>
   );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { submitReservation } from '../../services/publicService.js';
 import { toDateInput, toTimeInput } from '../../utils/format.js';
+import { EMAIL, MAX_GUESTS, PHONE, REQUIRED_TEXT } from '../../utils/validation.js';
 import Modal from '../common/Modal.jsx';
 
 /** draft: thông tin trợ lý AI điền sẵn, khách vẫn sửa được trước khi gửi. */
@@ -39,10 +40,10 @@ export default function BookingModal({ draft = {}, onClose, onSuccess }) {
         <div className="modal-body">
           {error && <div className="alert alert-danger" role="alert">{error}</div>}
           <div className="row">
-            <Field label="Họ và tên" name="customerName" maxLength={100} defaultValue={draft.customerName} required />
-            <Field label="Số điện thoại" name="phone" type="tel" pattern="[0-9]{10,11}" title="Số điện thoại gồm 10-11 chữ số" defaultValue={draft.phone} required />
-            <Field label="Email" name="email" type="email" maxLength={100} defaultValue={draft.email} required hint="Chúng tôi sẽ gửi email xác nhận qua địa chỉ này." />
-            <Field label="Số lượng khách" name="guestCount" type="number" min="1" max="50" defaultValue={draft.guestCount} required />
+            <Field label="Họ và tên" name="customerName" maxLength={100} defaultValue={draft.customerName} {...REQUIRED_TEXT} />
+            <Field label="Số điện thoại" name="phone" {...PHONE} defaultValue={draft.phone} required />
+            <Field label="Email" name="email" {...EMAIL} defaultValue={draft.email} required hint="Chúng tôi sẽ gửi email xác nhận qua địa chỉ này." />
+            <Field label="Số lượng khách" name="guestCount" type="number" min="1" max={MAX_GUESTS} defaultValue={draft.guestCount} required />
             <Field label="Ngày đặt" name="reservationDate" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} required />
             <Field label="Giờ đặt" name="reservationTime" type="time" min={minTime} defaultValue={draft.time} required />
           </div>

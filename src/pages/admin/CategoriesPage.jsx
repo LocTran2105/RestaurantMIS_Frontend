@@ -4,6 +4,7 @@ import { StatusBadge } from '../../components/common/Status.jsx';
 import { useCrudPage } from '../../hooks/useCrudPage.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { categoryApi } from '../../services/adminService.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 
 const NO_FILTERS = { keyword: '' };
 const COLUMNS = [['Tên loại món', 'ps-4'], ['Trạng thái'], ['Hành động', 'text-end pe-4']];
@@ -52,7 +53,7 @@ export default function CategoriesPage() {
             })
           }
         >
-          <Field label="Tên danh mục" name="name" defaultValue={editing.name} maxLength={100} pattern=".*\S.*" title="Tên không được để trống" required />
+          <Field label="Tên danh mục" name="name" defaultValue={editing.name} maxLength={100} {...REQUIRED_TEXT} />
           <Switch label="Cho phép hoạt động" name="isActive" defaultChecked={editing.isActive ?? true} />
         </FormModal>
       )}

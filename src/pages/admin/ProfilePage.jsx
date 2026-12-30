@@ -6,6 +6,7 @@ import { useAuth } from '../../contexts/AuthContext.jsx';
 import { useAsyncData } from '../../hooks/useAsyncData.js';
 import { profileApi } from '../../services/adminService.js';
 import { ROLE_LABELS } from '../../utils/labels.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 
 /** onSubmit trả về thông báo thành công, hoặc ném lỗi; lỗi thì dữ liệu đang nhập được giữ nguyên. */
 function FormCard({ title, icon, submitText, onSubmit, children }) {
@@ -69,14 +70,14 @@ export default function ProfilePage() {
             <Field className="col-sm-6 mb-3" label="Tên đăng nhập" name="username" defaultValue={profile.username} disabled />
             <Field className="col-sm-6 mb-3" label="Chức vụ" name="role" defaultValue={ROLE_LABELS[profile.role]} disabled />
           </div>
-          <Field label="Họ và Tên" name="fullName" defaultValue={profile.fullName} maxLength={100} autoComplete="name" required />
+          <Field label="Họ và Tên" name="fullName" defaultValue={profile.fullName} maxLength={100} autoComplete="name" {...REQUIRED_TEXT} />
           <Field label="Email" name="email" type="email" defaultValue={profile.email} maxLength={100} autoComplete="email" required />
           <Field className="mb-4" label="Số điện thoại" name="phone" type="tel" defaultValue={profile.phone ?? ''} maxLength={11} autoComplete="tel" />
         </FormCard>
 
         <FormCard title="Đổi mật khẩu" icon="fa-lock" submitText="Đổi mật khẩu" onSubmit={changePassword}>
           <Field label="Mật khẩu hiện tại" name="currentPassword" type="password" autoComplete="current-password" required />
-          <Field label="Mật khẩu mới" name="newPassword" type="password" placeholder="Ít nhất 6 ký tự" minLength={6} autoComplete="new-password" required />
+          <Field label="Mật khẩu mới" name="newPassword" type="password" placeholder="Ít nhất 6 ký tự" minLength={6} maxLength={72} autoComplete="new-password" required />
           <Field className="mb-4" label="Nhập lại mật khẩu mới" name="confirmPassword" type="password" autoComplete="new-password" required />
         </FormCard>
       </div>

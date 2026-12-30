@@ -6,6 +6,7 @@ import { useCrudPage } from '../../hooks/useCrudPage.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { staffApi } from '../../services/adminService.js';
 import { ROLE_LABELS } from '../../utils/labels.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 
 const NO_FILTERS = { keyword: '', role: '', status: '' };
 const COLUMNS = [['Họ tên', 'ps-4'], ['Tên đăng nhập'], ['Chức vụ'], ['Liên hệ'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
@@ -108,10 +109,10 @@ export default function StaffPage() {
           onSubmit={save}
         >
           <div className="row">
-            <Field className="col-md-6 mb-3" label="Tên đăng nhập" name="username" defaultValue={editing.username} maxLength={50} readOnly={!isNew} autoComplete="off" required />
-            <Field className="col-md-6 mb-3" label={isNew ? 'Mật khẩu' : 'Đặt mật khẩu mới'} name="password" type="password" minLength={6} placeholder={isNew ? 'Ít nhất 6 ký tự' : 'Để trống nếu không đổi'} autoComplete="new-password" required={isNew} />
+            <Field className="col-md-6 mb-3" label="Tên đăng nhập" name="username" defaultValue={editing.username} maxLength={50} pattern={isNew ? '[A-Za-z0-9._\\-]{3,50}' : undefined} title="3-50 ký tự, chỉ gồm chữ không dấu, số và . _ -" readOnly={!isNew} autoComplete="off" required />
+            <Field className="col-md-6 mb-3" label={isNew ? 'Mật khẩu' : 'Đặt mật khẩu mới'} name="password" type="password" minLength={6} maxLength={72} placeholder={isNew ? 'Ít nhất 6 ký tự' : 'Để trống nếu không đổi'} autoComplete="new-password" required={isNew} />
           </div>
-          <Field label="Họ và Tên" name="fullName" defaultValue={editing.fullName} maxLength={100} required />
+          <Field label="Họ và Tên" name="fullName" defaultValue={editing.fullName} maxLength={100} {...REQUIRED_TEXT} />
           <Field label="Chức vụ" name="role" as="select" defaultValue={editing.role} disabled={isSelf}>
             {ROLE_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </Field>

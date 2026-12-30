@@ -59,7 +59,8 @@ export default function TableBillPage() {
           await requestCheckout();
           notify('success', 'Thành công', 'Đã gửi yêu cầu thanh toán!');
         } catch (e) {
-          notify('danger', 'Không thể thanh toán', e.message);
+          // Hóa đơn vừa được đóng: reload bên dưới sẽ đưa khách về trang đăng nhập bàn
+          if (e.message !== 'error_session') notify('danger', 'Không thể thanh toán', e.message);
         }
         reload();
       },

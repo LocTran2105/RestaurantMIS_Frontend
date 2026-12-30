@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { formatTimeDate, toDateTimeInput } from '../../utils/format.js';
+import { EMAIL, MAX_GUESTS, PHONE, REQUIRED_TEXT } from '../../utils/validation.js';
 import FormModal, { Field } from '../admin/FormModal.jsx';
 import Modal from '../common/Modal.jsx';
 
@@ -35,11 +36,11 @@ export function ReserveFormModal({ onSubmit, onClose }) {
   const [now] = useState(() => toDateTimeInput(new Date()));
   return (
     <FormModal title="Thông tin Đặt bàn" submitText="Xác nhận đặt" onSubmit={onSubmit} onClose={onClose}>
-      <Field label="Tên khách hàng" name="customerName" maxLength={100} required />
-      <Field label="Số điện thoại" name="phone" maxLength={20} required />
-      <Field label="Email" name="email" type="email" maxLength={100} />
+      <Field label="Tên khách hàng" name="customerName" maxLength={100} {...REQUIRED_TEXT} />
+      <Field label="Số điện thoại" name="phone" {...PHONE} required />
+      <Field label="Email" name="email" {...EMAIL} />
       <Field label="Thời gian đến" name="reservationTime" type="datetime-local" min={now} defaultValue={now} required />
-      <Field label="Số lượng khách" name="guestCount" type="number" min="1" defaultValue="2" required />
+      <Field label="Số lượng khách" name="guestCount" type="number" min="1" max={MAX_GUESTS} defaultValue="2" required />
       <Field label="Ghi chú" name="note" maxLength={255} />
     </FormModal>
   );

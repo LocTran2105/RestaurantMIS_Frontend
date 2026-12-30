@@ -9,6 +9,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { dishApi } from '../../services/adminService.js';
 import { getCategories } from '../../services/publicService.js';
 import { formatMoney, handleImageError, imageSrc } from '../../utils/format.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 
 const NO_FILTERS = { keyword: '', categoryId: '' };
 const COLUMNS = [['Món ăn', 'ps-4'], ['Loại'], ['Giá bán'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
@@ -88,7 +89,7 @@ function DishForm({ dish, categories, onSave, onClose }) {
   const image = preview ?? (dish.imageUrl && imageSrc(dish.imageUrl));
   return (
     <FormModal title={dish.itemId ? 'Cập nhật món ăn' : 'Thêm món ăn mới'} submitText="Lưu dữ liệu" onSubmit={handleSubmit} onClose={onClose}>
-      <Field label="Tên món ăn" name="name" defaultValue={dish.name} maxLength={150} required />
+      <Field label="Tên món ăn" name="name" defaultValue={dish.name} maxLength={150} {...REQUIRED_TEXT} />
       <div className="row">
         <Field className="col-md-6 mb-3" label="Loại món" name="categoryId" as="select" defaultValue={dish.category?.categoryId} required>
           {categories.map((c) => <option key={c.categoryId} value={c.categoryId}>{c.name}</option>)}
@@ -107,7 +108,7 @@ function DishForm({ dish, categories, onSave, onClose }) {
           <img src={image} onError={handleImageError} alt="Xem trước" className="rounded-3 border" style={{ width: 100, height: 100, objectFit: 'cover' }} />
         </div>
       )}
-      <Field label="Mô tả món ăn" name="description" as="textarea" rows="3" defaultValue={dish.description ?? ''} />
+      <Field label="Mô tả món ăn" name="description" as="textarea" rows="3" maxLength={2000} defaultValue={dish.description ?? ''} />
       <Field label="Thành phần chính" name="ingredients" defaultValue={dish.ingredients ?? ''} maxLength={500} placeholder="VD: Tôm, mực, trứng, cơm" />
       <Field label="Chất gây dị ứng (để trống nếu chưa rõ)" name="allergens" defaultValue={dish.allergens ?? ''} maxLength={255} placeholder="VD: Giáp xác, Trứng, Sữa" />
       <div className="row">

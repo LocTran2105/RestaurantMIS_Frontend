@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePageTitle } from '../../hooks/usePageTitle.js';
 import { getTableSession, loginTable } from '../../services/customerService.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 import '../../styles/table-login.css';
 
 export default function TableLoginPage() {
@@ -36,8 +37,8 @@ export default function TableLoginPage() {
         <p className="text-center text-secondary mb-4 small">Vui lòng điền thông tin để bắt đầu gọi món</p>
         {error && <div className="alert alert-danger small rounded-3 fw-medium" role="alert">{error}</div>}
         <form onSubmit={handleSubmit}>
-          <Field label="Tên của bạn" name="customerName" maxLength={100} />
-          <Field label="Mã bàn (Table Code)" name="tableCode" maxLength={10} hint="Mã bàn được dán trên góc bàn ăn của bạn." />
+          <Field label="Tên của bạn" name="customerName" maxLength={100} {...REQUIRED_TEXT} />
+          <Field label="Mã bàn (Table Code)" name="tableCode" maxLength={10} {...REQUIRED_TEXT} hint="Mã bàn được dán trên góc bàn ăn của bạn." />
           <Field label="Mã hóa đơn" name="orderId" type="number" min="1" max="2147483647" placeholder="VD: 15" hint="Vui lòng hỏi nhân viên phục vụ mã hóa đơn." />
           <button type="submit" className="btn-submit shadow-sm mt-2" disabled={submitting}>{submitting ? 'ĐANG KIỂM TRA...' : 'VÀO MENU GỌI MÓN'}</button>
         </form>

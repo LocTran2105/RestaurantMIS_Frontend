@@ -9,6 +9,7 @@ import { usePagedList } from '../../hooks/usePagedList.js';
 import { tableApi } from '../../services/adminService.js';
 import { formatTimeDate } from '../../utils/format.js';
 import { TABLE_STATUS } from '../../utils/labels.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 
 const NO_FILTERS = { keyword: '', status: '', capacity: '' };
 const COLUMNS = [['Tên bàn / Mã', 'ps-4'], ['Khu vực'], ['Sức chứa'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
@@ -87,9 +88,9 @@ export default function TablesPage() {
           onSubmit={(data) => page.save({ ...data, tableId: editing.tableId, tableCode: data.tableCode.trim() })}
         >
           <div className="row">
-            <Field className="col-md-6 mb-3" label="Tên bàn" name="tableName" defaultValue={editing.tableName} maxLength={20} required />
-            <Field className="col-md-6 mb-3" label="Mã bàn (Code)" name="tableCode" defaultValue={editing.tableCode} maxLength={10} required />
-            <Field className="col-md-6 mb-3" label="Sức chứa" name="capacity" type="number" min="1" defaultValue={editing.capacity ?? 4} required />
+            <Field className="col-md-6 mb-3" label="Tên bàn" name="tableName" defaultValue={editing.tableName} maxLength={20} {...REQUIRED_TEXT} />
+            <Field className="col-md-6 mb-3" label="Mã bàn (Code)" name="tableCode" defaultValue={editing.tableCode} maxLength={10} {...REQUIRED_TEXT} />
+            <Field className="col-md-6 mb-3" label="Sức chứa" name="capacity" type="number" min="1" max="100" defaultValue={editing.capacity ?? 4} required />
             <Field className="col-md-6 mb-3" label="Khu vực" name="zone" defaultValue={editing.zone ?? ''} maxLength={50} />
           </div>
           <div className="small fw-bold text-secondary">

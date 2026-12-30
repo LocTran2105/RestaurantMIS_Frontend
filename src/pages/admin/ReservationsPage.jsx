@@ -121,7 +121,7 @@ function RejectForm({ reservation, onDone, onClose }) {
       <Field label="Chọn lý do từ chối" name="reason" as="select" value={reason} onChange={(event) => setReason(event.target.value)}>
         {REJECT_REASONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </Field>
-      {reason === 'other' && <Field label="Lý do chi tiết" name="customReason" as="textarea" rows="3" placeholder="Nhập chi tiết lý do gửi cho khách..." required />}
+      {reason === 'other' && <Field label="Lý do chi tiết" name="customReason" as="textarea" rows="3" maxLength={500} placeholder="Nhập chi tiết lý do gửi cho khách..." required />}
       <p className="small text-muted mb-0"><i className="fas fa-info-circle me-1" />Hệ thống sẽ tự động gửi email từ chối kèm lý do này cho khách hàng.</p>
     </FormModal>
   );

@@ -6,6 +6,7 @@ import { useCrudPage } from '../../hooks/useCrudPage.js';
 import { usePagedList } from '../../hooks/usePagedList.js';
 import { discountApi } from '../../services/adminService.js';
 import { formatDateTime, toDateTimeInput } from '../../utils/format.js';
+import { REQUIRED_TEXT } from '../../utils/validation.js';
 
 const NO_FILTERS = { keyword: '', startDate: '', endDate: '', isActive: '' };
 const COLUMNS = [['Tên chương trình', 'ps-4'], ['% Giảm'], ['Thời gian áp dụng'], ['Trạng thái'], ['Thao tác', 'text-end pe-4']];
@@ -73,18 +74,14 @@ function DiscountForm({ discount, onSave, onClose }) {
   const [now] = useState(() => toDateTimeInput(new Date()));
 
   const handleSubmit = (data) => {
-    // Trừ hao 2 phút thao tác như bản cũ
-    if (isNew && new Date(data.startTime) < new Date(Date.now() - 2 * 60 * 1000)) {
-      throw new Error('Ngày bắt đầu không được nằm trong quá khứ!');
-    }
-    if (data.endTime <= data.startTime) throw new Error('Ngày kết thúc phải lớn hơn ngày bắt đầu!');
+    if (new Date(data.endTime) <= new Date(data.startTime)) throw new Error('Ngày kết thúc phải sau ngày bắt đầu!');
     return onSave({ ...data, name: data.name.trim(), discountId: discount.discountId, isActive: 'isActive' in data });
   };
 
   return (
     <FormModal title={isNew ? 'Tạo giảm giá mới' : 'Cập nhật giảm giá'} onSubmit={async (data) => handleSubmit(data)} onClose={onClose}>
-      <Field label="Tên chương trình" name="name" defaultValue={discount.name} maxLength={100} required />
-      <Field label="Phần trăm giảm (%)" name="discountPercent" type="number" min="0" max="100" defaultValue={discount.discountPercent} required />
+      <Field label="Tên chương trình" name="name" defaultValue={discount.name} maxLength={100} {...REQUIRED_TEXT} />
+      <Field label="Phần trăm giảm (%)" name="discountPercent" type="number" min="1" max="100" defaultValue={discount.discountPercent} required />
       <div className="row">
         <Field className="col-md-6 mb-3" label="Ngày bắt đầu" name="startTime" type="datetime-local" min={isNew ? now : undefined} defaultValue={isNew ? now : discount.startTime.slice(0, 16)} required />
         <Field className="col-md-6 mb-3" label="Ngày kết thúc" name="endTime" type="datetime-local" min={isNew ? now : undefined} defaultValue={discount.endTime?.slice(0, 16)} required />
